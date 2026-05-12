@@ -3,631 +3,682 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Casa Nova — Lista de Compras</title>
+<title>Casa Nova</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F5F1EB;
+  --cream2:#EDE9E1;
+  --cream3:#E4DFD6;
+  --white:#FDFCFA;
+  --ink:#1C1914;
+  --ink2:#4A4640;
+  --ink3:#8C887F;
+  --ink4:#B8B4AC;
+  --gold:#9A7B3C;
+  --gold-light:#F2EBD9;
+  --gold-mid:#C4A265;
+  --line:rgba(28,25,20,.08);
+  --line2:rgba(28,25,20,.05);
+  --line3:rgba(28,25,20,.03);
+  --green:#1D5436;
+  --green-bg:#EDF5F0;
+  --green-mid:#2E7D52;
+  --red:#8B2020;
+  --red-bg:#F9EDEC;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --r:12px;--r-sm:8px;--r-xs:5px;
+  --sh:0 1px 3px rgba(28,25,20,.06),0 6px 24px rgba(28,25,20,.05);
+  --sh-lg:0 4px 16px rgba(28,25,20,.09),0 24px 64px rgba(28,25,20,.09);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);min-height:100vh;padding-bottom:100px;-webkit-font-smoothing:antialiased}
 
-  :root {
-    --bg: #F5F2ED;
-    --surface: #FFFFFF;
-    --surface2: #F9F7F4;
-    --ink: #1A1916;
-    --ink2: #6B6860;
-    --ink3: #A8A49E;
-    --line: rgba(26,25,22,0.09);
-    --line2: rgba(26,25,22,0.05);
-    --green: #2A6049;
-    --green-bg: #EBF5F0;
-    --green-mid: #4A9B77;
-    --amber: #9B4A0A;
-    --amber-bg: #FEF3EA;
-    --blue-bg: #EEF3FB;
-    --blue: #2557A7;
-    --purple-bg: #F2EEF9;
-    --purple: #6B3FA0;
-    --red: #C0392B;
-    --red-bg: #FDEDEC;
-    --serif: 'Playfair Display', Georgia, serif;
-    --sans: 'Inter', system-ui, sans-serif;
-    --r: 14px;
-    --r-sm: 8px;
-    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
-  }
+/* ─── HEADER ─── */
+.header{background:var(--ink);padding:64px 32px 56px;position:relative;overflow:hidden}
+.header-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4;pointer-events:none}
+.header-line{position:absolute;top:0;left:32px;right:32px;height:1px;background:rgba(255,255,255,.08)}
+.header-inner{max-width:720px;margin:0 auto;position:relative;z-index:1}
+.header-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.header-eyebrow-line{width:32px;height:1px;background:var(--gold-mid);flex-shrink:0}
+.header-eyebrow span{font-size:10px;font-weight:500;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.header h1{font-family:var(--serif);font-size:clamp(44px,8vw,72px);font-weight:300;color:var(--white);line-height:1;letter-spacing:-.5px}
+.header h1 em{font-style:italic;color:rgba(255,255,255,.4)}
+.header-divider{width:48px;height:1px;background:var(--gold-mid);margin:24px 0}
+.header-sub{font-size:12px;font-weight:400;color:rgba(255,255,255,.35);letter-spacing:.3px;line-height:1.6}
 
-  html { scroll-behavior: smooth; }
+/* ─── LAYOUT ─── */
+.wrap{max-width:720px;margin:0 auto;padding:0 32px}
 
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-    padding-bottom: 80px;
-  }
+/* ─── BUDGET CARDS ─── */
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:28px;box-shadow:var(--sh)}
+.bcard{background:var(--white);padding:24px 28px}
+.bcard.dark{background:var(--ink)}
+.blabel{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--ink4);margin-bottom:10px}
+.bcard.dark .blabel{color:rgba(255,255,255,.3)}
+.bamount{font-family:var(--serif);font-size:clamp(26px,4vw,38px);font-weight:300;line-height:1;color:var(--ink);letter-spacing:-.5px}
+.bcard.dark .bamount{color:var(--white)}
+.bsub{font-size:11px;color:var(--ink4);margin-top:8px;font-weight:300}
+.bsub strong{color:var(--green-mid);font-weight:500}
 
-  /* ── HEADER ── */
-  .header {
-    background: var(--ink);
-    padding: 48px 24px 36px;
-    position: relative;
-    overflow: hidden;
-  }
-  .header::before {
-    content: '';
-    position: absolute;
-    top: -60px; right: -40px;
-    width: 260px; height: 260px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.03);
-  }
-  .header::after {
-    content: '';
-    position: absolute;
-    bottom: -80px; left: -20px;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.02);
-  }
-  .header-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
-  .header-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.4);
-    margin-bottom: 10px;
-  }
-  .header h1 {
-    font-family: var(--serif);
-    font-size: clamp(32px, 7vw, 48px);
-    font-weight: 400;
-    color: #fff;
-    line-height: 1.1;
-    letter-spacing: -.5px;
-  }
-  .header h1 em {
-    font-style: italic;
-    color: rgba(255,255,255,.6);
-  }
-  .header-sub {
-    font-size: 14px;
-    color: rgba(255,255,255,.45);
-    margin-top: 10px;
-    font-weight: 300;
-  }
+/* ─── STATS ─── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:10px;box-shadow:var(--sh)}
+.stat{background:var(--white);padding:18px 20px;text-align:center}
+.snum{font-family:var(--serif);font-size:34px;font-weight:300;line-height:1;color:var(--ink)}
+.snum.g{color:var(--green-mid)}
+.slabel{font-size:9px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink4);margin-top:5px}
 
-  /* ── STATS ── */
-  .stats-wrap {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 20px 24px 0;
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: 16px 14px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .stat-num {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1;
-  }
-  .stat-num.green { color: var(--green); }
-  .stat-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--ink3);
-    margin-top: 5px;
-  }
-  .stat-sub {
-    font-size: 12px;
-    color: var(--green-mid);
-    font-weight: 500;
-    margin-top: 3px;
-  }
+/* ─── PROGRESS ─── */
+.prog-wrap{margin-top:16px}
+.prog-track{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold-mid),var(--gold));border-radius:2px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.prog-info{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;font-weight:400;color:var(--ink4);letter-spacing:.3px}
 
-  /* ── PROGRESS ── */
-  .progress-wrap {
-    max-width: 640px;
-    margin: 16px auto 0;
-    padding: 0 24px;
-  }
-  .progress-track {
-    height: 3px;
-    background: var(--line);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--green-mid), var(--green));
-    border-radius: 3px;
-    transition: width .6s cubic-bezier(.4,0,.2,1);
-  }
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 6px;
-    font-size: 11px;
-    color: var(--ink3);
-    font-weight: 400;
-  }
+/* ─── SUMMARY TABLE ─── */
+.summary{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-top:10px}
+.summary-row{display:flex;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line3)}
+.summary-row:last-child{border-bottom:none;background:var(--cream);border-top:1px solid var(--line)}
+.sr-dot{width:6px;height:6px;border-radius:50%;background:var(--ink4);flex-shrink:0;margin-right:14px}
+.sr-dot.gold{background:var(--gold-mid)}
+.sr-name{font-size:12px;font-weight:400;color:var(--ink2);flex:1;letter-spacing:.2px}
+.sr-val{font-size:13px;font-weight:500;color:var(--ink);font-family:var(--serif);font-weight:400;font-size:16px}
+.sr-val.accent{color:var(--gold)}
 
-  /* ── MAIN ── */
-  .main {
-    max-width: 640px;
-    margin: 24px auto 0;
-    padding: 0 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+/* ─── SECTIONS ─── */
+.main{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.sec-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 
-  /* ── SECTION CARD ── */
-  .section-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 20px;
-    cursor: pointer;
-    user-select: none;
-    transition: background .15s;
-    border-bottom: 1px solid transparent;
-  }
-  .section-header:hover { background: var(--surface2); }
-  .section-header.open { border-bottom-color: var(--line); }
-  .section-icon {
-    width: 36px; height: 36px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-  .icon-cozinha { background: var(--blue-bg); }
-  .icon-banheiro { background: var(--purple-bg); }
-  .icon-desejado { background: var(--amber-bg); }
+.sec-hdr{display:flex;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;user-select:none;transition:background .15s;border-bottom:1px solid transparent}
+.sec-hdr:hover{background:var(--cream)}
+.sec-hdr.open{border-bottom-color:var(--line2)}
 
-  .section-title {
-    font-family: var(--serif);
-    font-size: 17px;
-    font-weight: 400;
-    flex: 1;
-    line-height: 1;
-  }
-  .section-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-count {
-    font-size: 12px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
-  .count-cozinha { background: var(--blue-bg); color: var(--blue); }
-  .count-banheiro { background: var(--purple-bg); color: var(--purple); }
-  .count-desejado { background: var(--amber-bg); color: var(--amber); }
+.sec-numeral{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--ink4);line-height:1;width:28px;flex-shrink:0;text-align:center}
+.sec-info{flex:1}
+.sec-title{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);letter-spacing:-.2px;line-height:1}
+.sec-subtitle{font-size:10px;font-weight:400;color:var(--ink4);margin-top:3px;letter-spacing:.5px}
 
-  .chevron {
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform .25s;
-    flex-shrink: 0;
-  }
-  .chevron svg { width: 12px; height: 12px; }
-  .chevron.open { transform: rotate(180deg); }
+.sec-meta{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sec-progress-ring{position:relative;width:36px;height:36px;flex-shrink:0}
+.sec-progress-ring svg{transform:rotate(-90deg)}
+.sec-progress-ring .ring-bg{fill:none;stroke:var(--cream2);stroke-width:2.5}
+.sec-progress-ring .ring-fill{fill:none;stroke:var(--gold-mid);stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
+.ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:var(--ink3)}
+.sec-sum-text{font-size:12px;font-weight:500;color:var(--ink3);white-space:nowrap}
 
-  /* ── ITEMS ── */
-  .items-list {
-    display: none;
-    padding: 8px 0;
-  }
-  .items-list.open { display: block; }
+.chev-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.chev-btn:hover{background:var(--cream2);border-color:var(--ink4)}
+.chev-btn svg{width:10px;height:10px;fill:none;stroke:var(--ink4);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.chev-btn.open svg{transform:rotate(180deg)}
 
-  .item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 10px 20px;
-    transition: background .12s;
-    cursor: pointer;
-  }
-  .item:hover { background: var(--surface2); }
-  .item.checked { opacity: .45; }
+.items-list{display:none}
+.items-list.open{display:block}
 
-  /* REAL CHECKBOX */
-  .cb-wrap {
-    position: relative;
-    width: 20px; height: 20px;
-    flex-shrink: 0;
-  }
-  .cb-wrap input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    width: 100%; height: 100%;
-    cursor: pointer;
-    z-index: 2;
-    margin: 0;
-  }
-  .cb-box {
-    position: absolute;
-    inset: 0;
-    border-radius: 5px;
-    border: 1.5px solid var(--ink3);
-    background: #fff;
-    transition: all .18s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-  }
-  .cb-wrap input:checked ~ .cb-box {
-    background: var(--green);
-    border-color: var(--green);
-  }
-  .cb-wrap input:checked ~ .cb-box::after {
-    content: '';
-    width: 5px; height: 8px;
-    border: 1.8px solid #fff;
-    border-top: none;
-    border-left: none;
-    transform: rotate(44deg) translateY(-1px);
-    display: block;
-  }
-  .cb-wrap:hover .cb-box {
-    border-color: var(--green-mid);
-    background: var(--green-bg);
-  }
-  .cb-wrap input:checked:hover ~ .cb-box {
-    background: var(--green);
-  }
+/* ─── ITEM ─── */
+.item-row{border-bottom:1px solid var(--line3)}
+.item-row:last-of-type{border-bottom:none}
 
-  .item-text {
-    flex: 1;
-    font-size: 14px;
-    color: var(--ink);
-    font-weight: 400;
-    line-height: 1.4;
-    pointer-events: none;
-  }
-  .item.checked .item-text {
-    text-decoration: line-through;
-    color: var(--ink3);
-  }
+.item-main{display:flex;align-items:center;gap:12px;padding:13px 24px;transition:background .1s}
+.item-main:hover{background:var(--cream)}
+.item-row.is-checked .item-main{background:var(--cream)}
 
-  .item-tag {
-    font-size: 10px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border-radius: 20px;
-    letter-spacing: .3px;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  .tag-alta { background: var(--red-bg); color: var(--red); }
-  .tag-media { background: #FEF9EC; color: #7C5C08; }
-  .tag-baixa { background: var(--green-bg); color: var(--green); }
+/* CHECKBOX — custom pure CSS */
+.cb-label{position:relative;width:20px;height:20px;flex-shrink:0;cursor:pointer;display:block}
+.cb-label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0;z-index:2}
+.cb-visual{position:absolute;inset:0;border-radius:4px;border:1.5px solid var(--ink4);background:var(--white);transition:all .2s;pointer-events:none}
+.cb-visual::after{content:'';position:absolute;left:5px;top:2px;width:5px;height:9px;border:1.5px solid #fff;border-top:none;border-left:none;transform:rotate(44deg) scale(0);transition:transform .15s cubic-bezier(.2,1.2,.4,1)}
+.cb-label:hover .cb-visual{border-color:var(--gold-mid)}
+.cb-label input:checked~.cb-visual{background:var(--ink);border-color:var(--ink)}
+.cb-label input:checked~.cb-visual::after{transform:rotate(44deg) scale(1)}
 
-  .item-sep {
-    height: 1px;
-    background: var(--line2);
-    margin: 0 20px;
-  }
-  .item-sep:last-child { display: none; }
+.item-name{flex:1;font-size:13px;font-weight:400;color:var(--ink);line-height:1.5;letter-spacing:.1px}
+.item-row.is-checked .item-name{text-decoration:line-through;color:var(--ink4)}
 
-  /* ── FOOTER ── */
-  .footer {
-    max-width: 640px;
-    margin: 8px auto 0;
-    padding: 0 24px;
-  }
-  .footer-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: var(--shadow);
-  }
-  .footer-info p { font-size: 13px; color: var(--ink2); }
-  .footer-info span { font-size: 11px; color: var(--ink3); display: block; margin-top: 2px; }
-  .reset-btn {
-    font-size: 12px;
-    font-family: var(--sans);
-    font-weight: 500;
-    color: var(--ink3);
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 7px 14px;
-    cursor: pointer;
-    transition: all .15s;
-  }
-  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+.itag{font-size:9px;font-weight:500;padding:3px 9px;border-radius:20px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.tag-alta{background:var(--red-bg);color:var(--red)}
+.tag-media{background:var(--gold-light);color:var(--gold)}
+.tag-baixa{background:var(--green-bg);color:var(--green-mid)}
 
-  /* ── JÁ TENHO (collapsed) ── */
-  .already-section {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
+.price-pill{font-size:11px;font-weight:500;color:var(--ink4);white-space:nowrap;min-width:64px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;transition:color .2s}
+.price-pill.real{color:var(--green-mid)}
 
-  @media (max-width: 480px) {
-    .header { padding: 36px 20px 28px; }
-    .stats-wrap, .progress-wrap, .main, .footer { padding-left: 16px; padding-right: 16px; }
-    .stat-num { font-size: 26px; }
-  }
+.act-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;padding:0}
+.act-btn:hover{background:var(--cream2)}
+.act-btn svg{width:12px;height:12px;fill:none;stroke:var(--ink4);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:all .15s}
+.act-btn.btn-edit:hover svg{stroke:var(--gold)}
+.act-btn.btn-del:hover{background:var(--red-bg)}
+.act-btn.btn-del:hover svg{stroke:var(--red)}
+.act-btn.btn-exp.open svg{transform:rotate(180deg)}
+
+/* ─── DETAIL PANEL ─── */
+.item-detail{display:none;padding:0 24px 16px 56px;background:var(--cream)}
+.item-detail.open{display:block}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dfield{display:flex;flex-direction:column;gap:5px}
+.dfield label{font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--ink4)}
+.dfield input,.dfield textarea{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%;resize:none}
+.dfield input:focus,.dfield textarea:focus{border-color:var(--gold-mid);box-shadow:0 0 0 3px rgba(154,123,60,.1)}
+.dfield input[readonly]{background:var(--cream2);color:var(--ink4);cursor:default}
+.dfield.full{grid-column:1/-1}
+.pfx-wrap{position:relative}
+.pfx-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink4);font-style:normal;pointer-events:none}
+.pfx-wrap input{padding-left:28px}
+
+/* ─── ADD BUTTON ─── */
+.add-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 24px;background:none;border:none;border-top:1px dashed var(--line);cursor:pointer;font-family:var(--sans);font-size:12px;font-weight:400;color:var(--ink4);transition:all .15s;letter-spacing:.3px}
+.add-btn:hover{background:var(--cream);color:var(--gold)}
+.add-btn:hover .add-icon{border-color:var(--gold-mid);color:var(--gold)}
+.add-icon{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink4);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.add-icon svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+
+/* ─── MODAL ─── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(28,25,20,.55);z-index:200;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal{background:var(--white);border-radius:var(--r);padding:36px;width:100%;max-width:440px;box-shadow:var(--sh-lg);border:1px solid var(--line)}
+.modal-eyebrow{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px}
+.modal h3{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--ink);margin-bottom:28px;letter-spacing:-.3px}
+.modal-fields{display:flex;flex-direction:column;gap:18px}
+.mfield{display:flex;flex-direction:column;gap:6px}
+.mfield label{font-size:9px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink4)}
+.mfield input,.mfield select,.mfield textarea{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 14px;outline:none;transition:all .15s;width:100%;resize:none;-webkit-appearance:none;appearance:none}
+.mfield input:focus,.mfield select:focus{border-color:var(--gold-mid);box-shadow:0 0 0 3px rgba(154,123,60,.1);background:var(--white)}
+.mfield-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modal-divider{height:1px;background:var(--line);margin:4px 0}
+.modal-actions{display:flex;gap:8px;margin-top:28px;align-items:center}
+.mbtn{font-family:var(--sans);font-size:12px;font-weight:500;padding:10px 22px;border-radius:var(--r-sm);cursor:pointer;transition:all .15s;letter-spacing:.3px;border:1px solid var(--line)}
+.mbtn-ghost{background:none;color:var(--ink3)}
+.mbtn-ghost:hover{background:var(--cream);border-color:var(--ink3)}
+.mbtn-primary{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.mbtn-primary:hover{background:#333}
+.mbtn-danger{background:none;color:var(--red);border-color:var(--red-bg);margin-right:auto}
+.mbtn-danger:hover{background:var(--red-bg)}
+
+/* ─── ALREADY HAVE ─── */
+.already-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.already-hdr{display:flex;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;user-select:none;transition:background .15s}
+.already-hdr:hover{background:var(--cream)}
+.already-numeral{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--ink4);line-height:1;width:28px;flex-shrink:0;text-align:center}
+.already-info{flex:1}
+.already-title{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink2)}
+.already-sub{font-size:10px;color:var(--ink4);margin-top:3px;letter-spacing:.5px}
+.already-list{display:none;padding:8px 24px 20px}
+.already-list.open{display:block}
+.already-grid-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.already-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line3)}
+.already-check{width:14px;height:14px;border-radius:3px;background:var(--green-bg);border:1.5px solid var(--green-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.already-check svg{width:7px;height:7px;fill:none;stroke:var(--green-mid);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.already-name{font-size:12px;color:var(--ink3);font-weight:400}
+
+/* ─── FOOTER ─── */
+.footer-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh);margin-top:10px;gap:16px}
+.footer-txt p{font-size:12px;color:var(--ink2);font-weight:400}
+.footer-txt span{font-size:10px;color:var(--ink4);display:block;margin-top:3px;letter-spacing:.2px}
+.btn-reset{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--ink4);background:none;border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 16px;cursor:pointer;transition:all .15s;white-space:nowrap;text-transform:uppercase}
+.btn-reset:hover{border-color:var(--red);color:var(--red)}
+
+@media(max-width:540px){
+  .header{padding:48px 20px 44px}
+  .header-line{left:20px;right:20px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .budget-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .dfield.full{grid-column:1}
+  .mfield-row{grid-template-columns:1fr}
+  .already-grid-inner{grid-template-columns:1fr}
+  .item-detail{padding-left:24px}
+  .modal{padding:28px 20px}
+}
+
+/* ─── INLINE DELETE CONFIRM ─── */
+.del-confirm{display:flex;align-items:center;gap:10px;padding:10px 24px 10px 52px;background:var(--red-bg);border-top:1px solid rgba(139,32,32,.1);animation:fadeIn .15s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.dc-txt{font-size:12px;color:var(--red);flex:1;font-weight:400;letter-spacing:.2px}
+.dc-btn{font-family:var(--sans);font-size:11px;font-weight:500;padding:6px 14px;border-radius:var(--r-xs);cursor:pointer;transition:all .15s;letter-spacing:.3px;border:none}
+.dc-yes{background:var(--red);color:#fff}
+.dc-yes:hover{background:#6e1818}
+.dc-no{background:none;color:var(--ink3);border:1px solid var(--line)}
+.dc-no:hover{background:var(--cream2)}
 </style>
 </head>
 <body>
 
 <header class="header">
+  <div class="header-line"></div>
+  <div class="header-noise"></div>
   <div class="header-inner">
-    <p class="header-label">Lista de compras</p>
+    <div class="header-eyebrow">
+      <div class="header-eyebrow-line"></div>
+      <span>Lista de compras</span>
+    </div>
     <h1>Casa <em>Nova</em></h1>
-    <p class="header-sub">Marque conforme for comprando</p>
+    <div class="header-divider"></div>
+    <p class="header-sub">Clique em qualquer item para adicionar preço e observações</p>
   </div>
 </header>
 
-<div class="stats-wrap">
+<div class="wrap">
+  <div class="budget-grid">
+    <div class="bcard dark">
+      <div class="blabel">Orçamento total</div>
+      <div class="bamount" id="b-total">R$ 0</div>
+      <div class="bsub" id="b-sub">Preencha os preços dos itens</div>
+    </div>
+    <div class="bcard">
+      <div class="blabel">Já gastei</div>
+      <div class="bamount" id="b-gasto" style="color:var(--green-mid)">R$ 0</div>
+      <div class="bsub"><strong id="b-pct">0%</strong> do orçamento total</div>
+    </div>
+  </div>
+
   <div class="stats">
-    <div class="stat">
-      <div class="stat-num" id="s-total">46</div>
-      <div class="stat-label">Total</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num green" id="s-done">0</div>
-      <div class="stat-label">Comprados</div>
-      <div class="stat-sub" id="s-pct">0%</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num" id="s-pending">46</div>
-      <div class="stat-label">Pendentes</div>
-    </div>
+    <div class="stat"><div class="snum" id="s-total">0</div><div class="slabel">Total</div></div>
+    <div class="stat"><div class="snum g" id="s-done">0</div><div class="slabel">Comprados</div></div>
+    <div class="stat"><div class="snum" id="s-pend">0</div><div class="slabel">Pendentes</div></div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="progress" style="width:0%"></div></div>
+    <div class="prog-info"><span>Progresso geral</span><span id="prog-txt">—</span></div>
+  </div>
+
+  <div class="summary">
+    <div class="summary-row"><div class="sr-dot"></div><div class="sr-name">Cozinha</div><div class="sr-val" id="ss-cozinha">—</div></div>
+    <div class="summary-row"><div class="sr-dot"></div><div class="sr-name">Banheiro</div><div class="sr-val" id="ss-banheiro">—</div></div>
+    <div class="summary-row"><div class="sr-dot"></div><div class="sr-name">Desejado</div><div class="sr-val" id="ss-desejado">—</div></div>
+    <div class="summary-row"><div class="sr-dot gold"></div><div class="sr-name" style="font-weight:500;color:var(--ink)">Falta comprar</div><div class="sr-val accent" id="ss-falta">—</div></div>
   </div>
 </div>
 
-<div class="progress-wrap">
-  <div class="progress-track">
-    <div class="progress-fill" id="progress" style="width:0%"></div>
-  </div>
-  <div class="progress-label">
-    <span>Progresso</span>
-    <span id="prog-txt">0 de 46 itens</span>
-  </div>
-</div>
+<div class="wrap main" id="app"></div>
 
-<div class="main" id="app"></div>
+<div class="wrap main" style="margin-top:0">
+  <div class="already-card">
+    <div class="already-hdr" onclick="toggleAlready()">
+      <div class="already-numeral">IV</div>
+      <div class="already-info">
+        <div class="already-title">O que já tenho</div>
+        <div class="already-sub">19 itens disponíveis</div>
+      </div>
+      <div class="chev-btn" id="already-chev">
+        <svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg>
+      </div>
+    </div>
+    <div class="already-list" id="already-list">
+      <div class="already-grid-inner" id="already-grid"></div>
+    </div>
+  </div>
 
-<div class="footer" style="margin-top:16px">
   <div class="footer-card">
-    <div class="footer-info">
-      <p>Progresso salvo no navegador</p>
-      <span>Funciona offline — dados ficam no seu dispositivo</span>
+    <div class="footer-txt">
+      <p>Dados salvos automaticamente no navegador</p>
+      <span>Preços, observações e marcações são preservados entre visitas</span>
     </div>
-    <button class="reset-btn" onclick="resetAll()">Limpar tudo</button>
+    <button class="btn-reset" onclick="resetAll()">Restaurar</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-eyebrow" id="m-eyebrow">Novo item</div>
+    <h3 id="m-title">Adicionar</h3>
+    <div class="modal-fields">
+      <div class="mfield">
+        <label>Nome do item</label>
+        <input type="text" id="m-name" placeholder="Ex: Jogo de toalhas de banho">
+      </div>
+      <div class="mfield-row">
+        <div class="mfield">
+          <label>Prioridade</label>
+          <select id="m-tag">
+            <option value="alta">Prioridade</option>
+            <option value="media">Atenção</option>
+            <option value="baixa">Com calma</option>
+          </select>
+        </div>
+        <div class="mfield">
+          <label>Estimativa (R$)</label>
+          <input type="number" id="m-est" min="0" step="1" placeholder="0">
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions" id="m-actions">
+      <button class="mbtn mbtn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="mbtn mbtn-primary" onclick="confirmModal()">Salvar</button>
+    </div>
   </div>
 </div>
 
 <script>
-const SECTIONS = [
-  {
-    id: 'cozinha',
-    icon: '🍳',
-    title: 'Cozinha',
-    items: [
-      { id: 'c01', text: 'Colheres de silicone', tag: 'alta' },
-      { id: 'c02', text: 'Porta tempero', tag: 'alta' },
-      { id: 'c03', text: 'Pano de prato', tag: 'alta' },
-      { id: 'c04', text: 'Triturador de alho', tag: 'alta' },
-      { id: 'c05', text: 'Amassador de batata', tag: 'alta' },
-      { id: 'c06', text: 'Peneira', tag: 'alta' },
-      { id: 'c07', text: 'Bacias (alumínio ou plástico)', tag: 'alta' },
-      { id: 'c08', text: 'Garrafa de café', tag: 'alta' },
-      { id: 'c09', text: 'Coador de plástico', tag: 'alta' },
-      { id: 'c10', text: 'Ralador', tag: 'alta' },
-      { id: 'c11', text: 'Talheres', tag: 'alta' },
-      { id: 'c12', text: 'Faca maior', tag: 'alta' },
-      { id: 'c13', text: 'Tábua de corte', tag: 'alta' },
-      { id: 'c14', text: 'Escorredor de pia', tag: 'alta' },
-      { id: 'c15', text: 'Rodo de pia', tag: 'alta' },
-      { id: 'c16', text: 'Porta detergente / esponja', tag: 'alta' },
-      { id: 'c17', text: 'Potes — arroz, feijão, macarrão, café, açúcar', tag: 'alta' },
-      { id: 'c18', text: 'Pratos (kit 6)', tag: 'alta' },
-      { id: 'c19', text: 'Copos (kit 6)', tag: 'alta' },
-      { id: 'c20', text: 'Xícaras', tag: 'alta' },
-      { id: 'c21', text: 'Lixeira pequena', tag: 'alta' },
-      { id: 'c22', text: 'Lixeira maior', tag: 'alta' },
-      { id: 'c23', text: 'Gás — botijão 13kg', tag: 'alta' },
-      { id: 'c24', text: 'Liquidificador', tag: 'alta' },
-      { id: 'c25', text: 'Formas para assar pequenas', tag: 'media' },
-      { id: 'c26', text: 'Tapetes de cozinha', tag: 'media' },
-      { id: 'c27', text: 'Pano de chão', tag: 'alta' },
-      { id: 'c28', text: 'Jarra', tag: 'media' },
-      { id: 'c29', text: 'Vasilhas de plástico', tag: 'media' },
-      { id: 'c30', text: 'Leiteira', tag: 'media' },
-    ]
-  },
-  {
-    id: 'banheiro',
-    icon: '🚿',
-    title: 'Banheiro',
-    items: [
-      { id: 'b01', text: 'Tampa do sanitário', tag: 'alta' },
-      { id: 'b02', text: 'Porta shampoo para box (2 no mínimo)', tag: 'alta' },
-      { id: 'b03', text: 'Prateleira acima da pia', tag: 'alta' },
-      { id: 'b04', text: 'Saboneteira', tag: 'alta' },
-      { id: 'b05', text: 'Lixeira', tag: 'alta' },
-      { id: 'b06', text: 'Tapetes', tag: 'alta' },
-    ]
-  },
-  {
-    id: 'desejado',
-    icon: '✨',
-    title: 'Desejado — sem pressa',
-    items: [
-      { id: 'd01', text: 'Televisão', tag: 'baixa' },
-      { id: 'd02', text: 'Cama de casal', tag: 'baixa' },
-      { id: 'd03', text: 'Guarda-roupas', tag: 'baixa' },
-      { id: 'd04', text: 'Mesa pequena', tag: 'baixa' },
-      { id: 'd05', text: 'Panela de pressão elétrica', tag: 'baixa' },
-      { id: 'd06', text: 'Armário de banheiro', tag: 'baixa' },
-      { id: 'd07', text: 'Plantas', tag: 'baixa' },
-      { id: 'd08', text: 'Prateleiras', tag: 'baixa' },
-      { id: 'd09', text: 'Iluminação amarela / decoração', tag: 'baixa' },
-      { id: 'd10', text: 'Quadros', tag: 'baixa' },
-    ]
-  }
+/* ── DATA ── */
+const DEFAULT = [
+  {id:'cozinha',num:'I',title:'Cozinha',sub:'30 itens',items:[
+    {id:'c01',text:'Colheres de silicone',tag:'alta',est:50},
+    {id:'c02',text:'Porta tempero',tag:'alta',est:40},
+    {id:'c03',text:'Pano de prato',tag:'alta',est:30},
+    {id:'c04',text:'Triturador de alho',tag:'alta',est:25},
+    {id:'c05',text:'Amassador de batata',tag:'alta',est:20},
+    {id:'c06',text:'Peneira',tag:'alta',est:25},
+    {id:'c07',text:'Bacias (alumínio ou plástico)',tag:'alta',est:40},
+    {id:'c08',text:'Garrafa de café',tag:'alta',est:35},
+    {id:'c09',text:'Coador de plástico',tag:'alta',est:15},
+    {id:'c10',text:'Ralador',tag:'alta',est:30},
+    {id:'c11',text:'Talheres',tag:'alta',est:60},
+    {id:'c12',text:'Faca maior',tag:'alta',est:50},
+    {id:'c13',text:'Tábua de corte',tag:'alta',est:35},
+    {id:'c14',text:'Escorredor de pia',tag:'alta',est:40},
+    {id:'c15',text:'Rodo de pia',tag:'alta',est:20},
+    {id:'c16',text:'Porta detergente / esponja',tag:'alta',est:25},
+    {id:'c17',text:'Potes — arroz, feijão, macarrão, café, açúcar',tag:'alta',est:80},
+    {id:'c18',text:'Pratos — kit 6 unidades',tag:'alta',est:80},
+    {id:'c19',text:'Copos — kit 6 unidades',tag:'alta',est:50},
+    {id:'c20',text:'Xícaras',tag:'alta',est:40},
+    {id:'c21',text:'Lixeira pequena',tag:'alta',est:30},
+    {id:'c22',text:'Lixeira maior',tag:'alta',est:60},
+    {id:'c23',text:'Gás — botijão 13kg',tag:'alta',est:120},
+    {id:'c24',text:'Liquidificador',tag:'alta',est:150},
+    {id:'c25',text:'Formas para assar pequenas',tag:'media',est:60},
+    {id:'c26',text:'Tapetes de cozinha',tag:'media',est:60},
+    {id:'c27',text:'Pano de chão',tag:'alta',est:20},
+    {id:'c28',text:'Jarra',tag:'media',est:30},
+    {id:'c29',text:'Vasilhas de plástico',tag:'media',est:50},
+    {id:'c30',text:'Leiteira',tag:'media',est:30},
+  ]},
+  {id:'banheiro',num:'II',title:'Banheiro',sub:'6 itens',items:[
+    {id:'b01',text:'Tampa do sanitário',tag:'alta',est:50},
+    {id:'b02',text:'Porta shampoo para box — 2 unidades',tag:'alta',est:60},
+    {id:'b03',text:'Prateleira acima da pia',tag:'alta',est:80},
+    {id:'b04',text:'Saboneteira',tag:'alta',est:25},
+    {id:'b05',text:'Lixeira',tag:'alta',est:30},
+    {id:'b06',text:'Tapetes',tag:'alta',est:60},
+  ]},
+  {id:'desejado',num:'III',title:'Desejado',sub:'Sem pressa — 10 itens',items:[
+    {id:'d01',text:'Televisão',tag:'baixa',est:1200},
+    {id:'d02',text:'Cama de casal',tag:'baixa',est:800},
+    {id:'d03',text:'Guarda-roupas',tag:'baixa',est:600},
+    {id:'d04',text:'Mesa pequena',tag:'baixa',est:200},
+    {id:'d05',text:'Panela de pressão elétrica',tag:'baixa',est:300},
+    {id:'d06',text:'Armário de banheiro',tag:'baixa',est:250},
+    {id:'d07',text:'Plantas',tag:'baixa',est:80},
+    {id:'d08',text:'Prateleiras',tag:'baixa',est:150},
+    {id:'d09',text:'Iluminação decorativa — fita LED, abajures',tag:'baixa',est:100},
+    {id:'d10',text:'Quadros',tag:'baixa',est:100},
+  ]}
 ];
 
-const KEY = 'casa-nova-checklist-v1';
-let state = {};
+const JA_TENHO = ['Geladeira','Fogão','Airfryer','Micro-ondas','Forno elétrico','Filtro de água','Panelas','Armário de cozinha','Cama de solteiro','2 Cadeiras','Arara de roupas','Mesa / Penteadeira','Cadeira da penteadeira','Espelho','Sofá','Ventilador','Armário multiuso','Máquina de lavar','Roupas de cama'];
+
+const KEY = 'casa-nova-v5';
+let sections = [], ist = {};
 
 function load() {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) state = JSON.parse(raw);
-  } catch(e) { state = {}; }
+    const r = localStorage.getItem(KEY);
+    if (r) { const d = JSON.parse(r); sections = d.sections; ist = d.ist || {}; }
+    else { sections = JSON.parse(JSON.stringify(DEFAULT)); ist = {}; }
+  } catch(e) { sections = JSON.parse(JSON.stringify(DEFAULT)); ist = {}; }
 }
-
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify({ sections, ist })); } catch(e) {}
 }
+function gs(id) { return ist[id] || { checked:false, price:'', obs:'', open:false }; }
+function ep(item) { const s = gs(item.id), p = parseFloat(s.price); return (!isNaN(p) && s.price !== '') ? p : (item.est || 0); }
+function fmt(v) { if (v === null || v === '' || v === undefined) return '—'; return 'R\u00a0' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits:0,maximumFractionDigits:0}); }
+function tagLbl(t) { return t==='alta'?'Prioridade':t==='media'?'Atenção':'Com calma'; }
+function uid() { return 'u' + Math.random().toString(36).slice(2,9); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+const C = 2 * Math.PI * 14; // ring circumference
 
-function tagLabel(t) {
-  return t === 'alta' ? 'Prioridade' : t === 'media' ? 'Atenção' : 'Com calma';
-}
-
-function renderSection(s) {
-  const done = s.items.filter(i => state[i.id]).length;
+function buildSection(s, idx) {
+  const done = s.items.filter(i => gs(i.id).checked).length;
   const total = s.items.length;
-  const allDone = done === total;
+  const sum = s.items.reduce((a,i) => a + ep(i), 0);
+  const offset = C - (done / Math.max(total,1)) * C;
 
-  const items = s.items.map((item, idx) => `
-    <label class="item${state[item.id] ? ' checked' : ''}" id="item-${item.id}">
-      <span class="cb-wrap">
-        <input type="checkbox" ${state[item.id] ? 'checked' : ''} onchange="toggle('${item.id}', this.checked)">
-        <span class="cb-box"></span>
-      </span>
-      <span class="item-text">${item.text}</span>
-      <span class="item-tag tag-${item.tag}">${tagLabel(item.tag)}</span>
-    </label>
-    ${idx < s.items.length - 1 ? '<div class="item-sep"></div>' : ''}
-  `).join('');
-
-  return `
-    <div class="section-card" id="sec-${s.id}">
-      <div class="section-header${allDone ? ' open' : ' open'}" id="hdr-${s.id}" onclick="toggleSection('${s.id}')">
-        <div class="section-icon icon-${s.id}">${s.icon}</div>
-        <div class="section-title">${s.title}</div>
-        <div class="section-meta">
-          <span class="section-count count-${s.id}" id="cnt-${s.id}">${done} / ${total}</span>
-          <div class="chevron open" id="chev-${s.id}">
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <polyline points="2,4 6,8 10,4"/>
-            </svg>
+  const rows = s.items.map(item => {
+    const st = gs(item.id);
+    const hasReal = st.price !== '' && !isNaN(parseFloat(st.price));
+    const dp = hasReal ? fmt(parseFloat(st.price)) : fmt(item.est);
+    return `<div class="item-row${st.checked?' is-checked':''}" id="row-${item.id}">
+      <div class="item-main">
+        <label class="cb-label" onclick="event.stopPropagation()">
+          <input type="checkbox" ${st.checked?'checked':''} onchange="onCheck('${item.id}',this.checked)">
+          <span class="cb-visual"></span>
+        </label>
+        <span class="item-name">${esc(item.text)}</span>
+        <span class="itag tag-${item.tag}">${tagLbl(item.tag)}</span>
+        <span class="price-pill${hasReal?' real':''}" id="pb-${item.id}">${dp}</span>
+        <button class="act-btn btn-edit" title="Editar" onclick="event.stopPropagation();openEdit('${s.id}','${item.id}')">
+          <svg viewBox="0 0 16 16"><path d="M11.5 2.5l2 2-8 8H3.5v-2l8-8z"/><line x1="9.5" y1="4.5" x2="11.5" y2="6.5"/></svg>
+        </button>
+        <button class="act-btn btn-exp${st.open?' open':''}" id="eb-${item.id}" title="Detalhes" onclick="event.stopPropagation();onExp('${item.id}')">
+          <svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+        <button class="act-btn btn-del" title="Remover" onclick="event.stopPropagation();showDelConfirm('${s.id}','${item.id}')">
+          <svg viewBox="0 0 16 16"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+        </button>
+      </div>
+      <div class="item-detail${st.open?' open':''}" id="det-${item.id}">
+        <div class="detail-grid">
+          <div class="dfield">
+            <label>Preço pago (R$)</label>
+            <div class="pfx-wrap"><i>R$</i>
+              <input type="number" min="0" step="0.01" placeholder="${item.est||0}" value="${st.price||''}" oninput="onPrice('${item.id}',this.value)">
+            </div>
+          </div>
+          <div class="dfield">
+            <label>Estimativa original</label>
+            <input type="text" value="${fmt(item.est)}" readonly>
+          </div>
+          <div class="dfield full">
+            <label>Observações</label>
+            <textarea rows="2" placeholder="Onde comprar, marca, link, lembrete..." oninput="onObs('${item.id}',this.value)">${esc(st.obs||'')}</textarea>
           </div>
         </div>
       </div>
-      <div class="items-list open" id="list-${s.id}">
-        ${items}
+    </div>`;
+  }).join('');
+
+  return `<div class="sec-card" id="sc-${s.id}">
+    <div class="sec-hdr open" id="sh-${s.id}" onclick="toggleSec('${s.id}')">
+      <div class="sec-numeral">${s.num}</div>
+      <div class="sec-info">
+        <div class="sec-title">${s.title}</div>
+        <div class="sec-subtitle" id="ssub-${s.id}">${done} de ${total} comprados</div>
+      </div>
+      <div class="sec-meta">
+        <div class="sec-progress-ring">
+          <svg width="36" height="36" viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="14"/>
+            <circle class="ring-fill" cx="18" cy="18" r="14"
+              stroke-dasharray="${C}"
+              stroke-dashoffset="${offset}"
+              id="ring-${s.id}"/>
+          </svg>
+          <div class="ring-label" id="ringpct-${s.id}">${Math.round(done/Math.max(total,1)*100)}%</div>
+        </div>
+        <span class="sec-sum-text" id="ssum-${s.id}">${fmt(sum)}</span>
+        <button class="chev-btn open" id="sch-${s.id}" onclick="event.stopPropagation();toggleSec('${s.id}')">
+          <svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
       </div>
     </div>
-  `;
+    <div class="items-list open" id="sl-${s.id}">
+      ${rows}
+      <button class="add-btn" onclick="openAdd('${s.id}')">
+        <div class="add-icon"><svg viewBox="0 0 10 10"><line x1="5" y1="1" x2="5" y2="9"/><line x1="1" y1="5" x2="9" y2="5"/></svg></div>
+        Adicionar item
+      </button>
+    </div>
+  </div>`;
 }
 
 function render() {
-  const app = document.getElementById('app');
-  app.innerHTML = SECTIONS.map(renderSection).join('');
-  updateStats();
+  document.getElementById('app').innerHTML = sections.map((s,i) => buildSection(s,i)).join('');
+  document.getElementById('already-grid').innerHTML = JA_TENHO.map(n =>
+    `<div class="already-item"><div class="already-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div><div class="already-name">${n}</div></div>`
+  ).join('');
+  updateAll();
 }
 
-function toggle(id, checked) {
-  state[id] = checked;
-  save();
-  const label = document.getElementById('item-' + id);
-  if (label) {
-    label.classList.toggle('checked', checked);
-  }
-  const secId = id.charAt(0) === 'c' ? 'cozinha' : id.charAt(0) === 'b' ? 'banheiro' : 'desejado';
-  updateSectionCount(secId);
-  updateStats();
+/* ── ITEM ACTIONS ── */
+function onCheck(id, v) {
+  const s = gs(id); s.checked = v; ist[id] = s; persist();
+  document.getElementById('row-'+id)?.classList.toggle('is-checked', v);
+  updateSec(sections.find(sec => sec.items.find(i => i.id === id))?.id);
+  updateAll();
+}
+function onExp(id) {
+  const s = gs(id); s.open = !s.open; ist[id] = s; persist();
+  document.getElementById('det-'+id)?.classList.toggle('open', s.open);
+  document.getElementById('eb-'+id)?.classList.toggle('open', s.open);
+}
+function onPrice(id, v) {
+  const s = gs(id); s.price = v; ist[id] = s; persist();
+  const item = sections.flatMap(s=>s.items).find(i=>i.id===id);
+  const hasR = v !== '' && !isNaN(parseFloat(v));
+  const pb = document.getElementById('pb-'+id);
+  if (pb) { pb.textContent = hasR ? fmt(parseFloat(v)) : fmt(item?.est); pb.className = 'price-pill'+(hasR?' real':''); }
+  updateSec(sections.find(sec=>sec.items.find(i=>i.id===id))?.id);
+  updateAll();
+}
+function onObs(id, v) { const s = gs(id); s.obs = v; ist[id] = s; persist(); }
+function showDelConfirm(secId, itemId) {
+  document.querySelectorAll('.del-confirm').forEach(function(el){ el.remove(); });
+  var row = document.getElementById('row-' + itemId);
+  if (!row) return;
+  var conf = document.createElement('div');
+  conf.className = 'del-confirm';
+  conf.id = 'dc-' + itemId;
+  conf.innerHTML = '<span class="dc-txt">Remover este item?</span>'
+    + '<button class="dc-btn dc-yes" onclick="confirmDel(\'' + secId + '\',\'' + itemId + '\')">Remover</button>'
+    + '<button class="dc-btn dc-no" onclick="cancelDel(\'' + itemId + '\')">Cancelar</button>';
+  row.appendChild(conf);
+}
+function confirmDel(secId, itemId) {
+  var sec = sections.find(function(s){ return s.id === secId; });
+  if (sec) { sec.items = sec.items.filter(function(i){ return i.id !== itemId; }); delete ist[itemId]; }
+  persist(); render();
+}
+function cancelDel(itemId) {
+  var el = document.getElementById('dc-' + itemId);
+  if (el) el.remove();
 }
 
-function updateSectionCount(secId) {
-  const sec = SECTIONS.find(s => s.id === secId);
+function updateSec(secId) {
+  if (!secId) return;
+  const sec = sections.find(s=>s.id===secId);
   if (!sec) return;
-  const done = sec.items.filter(i => state[i.id]).length;
-  const el = document.getElementById('cnt-' + secId);
-  if (el) el.textContent = done + ' / ' + sec.items.length;
+  const done = sec.items.filter(i=>gs(i.id).checked).length;
+  const total = sec.items.length;
+  const sum = sec.items.reduce((a,i)=>a+ep(i),0);
+  const pct = Math.round(done/Math.max(total,1)*100);
+  const offset = C - (done/Math.max(total,1))*C;
+  const el = id => document.getElementById(id);
+  if(el('ssub-'+secId)) el('ssub-'+secId).textContent = done+' de '+total+' comprados';
+  if(el('ssum-'+secId)) el('ssum-'+secId).textContent = fmt(sum);
+  if(el('ring-'+secId)) el('ring-'+secId).style.strokeDashoffset = offset;
+  if(el('ringpct-'+secId)) el('ringpct-'+secId).textContent = pct+'%';
+  if(el('scnt-'+secId)) el('scnt-'+secId).textContent = done+'/'+total;
+  const ss = el('ss-'+secId);
+  if(ss) ss.textContent = fmt(sum);
 }
 
-function toggleSection(id) {
-  const list = document.getElementById('list-' + id);
-  const chev = document.getElementById('chev-' + id);
-  const hdr = document.getElementById('hdr-' + id);
-  const open = list.classList.toggle('open');
-  chev.classList.toggle('open', open);
-  hdr.classList.toggle('open', open);
+/* ── SECTION TOGGLE ── */
+function toggleSec(id) {
+  const l=document.getElementById('sl-'+id),c=document.getElementById('sch-'+id),h=document.getElementById('sh-'+id);
+  const o=l.classList.toggle('open'); c.classList.toggle('open',o); h.classList.toggle('open',o);
+}
+function toggleAlready() {
+  const l=document.getElementById('already-list'),c=document.getElementById('already-chev');
+  const o=l.classList.toggle('open'); c.classList.toggle('open',o);
 }
 
-function countAll() {
-  let total = 0, done = 0;
-  SECTIONS.forEach(s => s.items.forEach(i => { total++; if (state[i.id]) done++; }));
-  return { total, done };
+/* ── GLOBAL STATS ── */
+function updateAll() {
+  let total=0,done=0,orc=0,gasto=0;
+  sections.forEach(s => {
+    let ss=0,sd=0;
+    s.items.forEach(i => { total++; const p=ep(i); orc+=p; ss+=p; if(gs(i.id).checked){done++;gasto+=p;sd++;} });
+    const el = id => document.getElementById(id);
+    if(el('ss-'+s.id)) el('ss-'+s.id).textContent = fmt(ss);
+  });
+  const pct = total?Math.round(done/total*100):0;
+  const pgasto = orc?Math.round(gasto/orc*100):0;
+  const el = id => document.getElementById(id);
+  el('s-total').textContent=total; el('s-done').textContent=done; el('s-pend').textContent=total-done;
+  el('progress').style.width=pct+'%';
+  el('prog-txt').textContent=done+' de '+total+' itens — '+pct+'%';
+  el('b-total').textContent=fmt(orc); el('b-gasto').textContent=fmt(gasto);
+  el('b-pct').textContent=pgasto+'%';
+  el('b-sub').textContent=orc>0?total+' itens calculados':'Preencha os preços dos itens';
+  el('ss-falta').textContent=fmt(orc-gasto);
 }
 
-function updateStats() {
-  const { total, done } = countAll();
-  const pct = total ? Math.round(done / total * 100) : 0;
-  document.getElementById('s-total').textContent = total;
-  document.getElementById('s-done').textContent = done;
-  document.getElementById('s-pending').textContent = total - done;
-  document.getElementById('s-pct').textContent = pct + '%';
-  document.getElementById('progress').style.width = pct + '%';
-  document.getElementById('prog-txt').textContent = done + ' de ' + total + ' itens';
+/* ── MODAL ── */
+let _m = {};
+function openAdd(secId) {
+  _m = { mode:'add', secId };
+  document.getElementById('m-eyebrow').textContent = 'Nova entrada';
+  document.getElementById('m-title').textContent = 'Adicionar item';
+  document.getElementById('m-name').value=''; document.getElementById('m-tag').value='alta'; document.getElementById('m-est').value='';
+  document.getElementById('modal-overlay').classList.add('open');
+  rebuildModalActions(false);
+  setTimeout(()=>document.getElementById('m-name').focus(),60);
 }
+function openEdit(secId, itemId) {
+  const sec=sections.find(s=>s.id===secId), item=sec?.items.find(i=>i.id===itemId);
+  if(!item) return;
+  _m = { mode:'edit', secId, itemId };
+  document.getElementById('m-eyebrow').textContent = 'Editar entrada';
+  document.getElementById('m-title').textContent = item.text.length > 30 ? 'Editar item' : item.text;
+  document.getElementById('m-name').value=item.text; document.getElementById('m-tag').value=item.tag; document.getElementById('m-est').value=item.est||'';
+  document.getElementById('modal-overlay').classList.add('open');
+  rebuildModalActions(true);
+  setTimeout(()=>document.getElementById('m-name').focus(),60);
+}
+function rebuildModalActions(withDel) {
+  const el = document.getElementById('m-actions');
+  el.innerHTML = '';
+  if (withDel) {
+    const d = document.createElement('button');
+    d.className='mbtn mbtn-danger'; d.textContent='Excluir';
+    d.onclick=function(){ closeModal(); showDelConfirm(_m.secId, _m.itemId); };
+    el.appendChild(d);
+  }
+  const cancel = document.createElement('button');
+  cancel.className='mbtn mbtn-ghost'; cancel.textContent='Cancelar'; cancel.onclick=closeModal;
+  const save = document.createElement('button');
+  save.className='mbtn mbtn-primary'; save.textContent='Salvar'; save.onclick=confirmModal;
+  el.appendChild(cancel); el.appendChild(save);
+}
+function confirmModal() {
+  const name=document.getElementById('m-name').value.trim();
+  if(!name){document.getElementById('m-name').focus();return;}
+  const tag=document.getElementById('m-tag').value, est=parseFloat(document.getElementById('m-est').value)||0;
+  if(_m.mode==='add'){
+    const sec=sections.find(s=>s.id===_m.secId);
+    if(sec) sec.items.push({id:uid(),text:name,tag,est});
+  } else {
+    const sec=sections.find(s=>s.id===_m.secId), item=sec?.items.find(i=>i.id===_m.itemId);
+    if(item){item.text=name;item.tag=tag;item.est=est;}
+  }
+  persist(); closeModal(); render();
+}
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function closeModalOutside(e) { if(e.target===document.getElementById('modal-overlay')) closeModal(); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
 
+/* ── RESET ── */
 function resetAll() {
-  if (!confirm('Limpar todos os itens marcados?')) return;
-  state = {};
-  save();
-  render();
+  if(!confirm('Restaurar tudo para o estado inicial?')) return;
+  sections=JSON.parse(JSON.stringify(DEFAULT)); ist={};
+  persist(); render();
 }
 
-load();
-render();
+load(); render();
 </script>
 </body>
 </html>
