@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Nova — Lista de Compras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2ED;
+    --surface: #FFFFFF;
+    --surface2: #F9F7F4;
+    --ink: #1A1916;
+    --ink2: #6B6860;
+    --ink3: #A8A49E;
+    --line: rgba(26,25,22,0.09);
+    --line2: rgba(26,25,22,0.05);
+    --green: #2A6049;
+    --green-bg: #EBF5F0;
+    --green-mid: #4A9B77;
+    --amber: #9B4A0A;
+    --amber-bg: #FEF3EA;
+    --blue-bg: #EEF3FB;
+    --blue: #2557A7;
+    --purple-bg: #F2EEF9;
+    --purple: #6B3FA0;
+    --red: #C0392B;
+    --red-bg: #FDEDEC;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --r: 14px;
+    --r-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    padding: 48px 24px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -40px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.03);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -20px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.02);
+  }
+  .header-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -.5px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,.6);
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,.45);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+
+  /* ── STATS ── */
+  .stats-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-num.green { color: var(--green); }
+  .stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-top: 5px;
+  }
+  .stat-sub {
+    font-size: 12px;
+    color: var(--green-mid);
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 0 24px;
+  }
+  .progress-track {
+    height: 3px;
+    background: var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-mid), var(--green));
+    border-radius: 3px;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink3);
+    font-weight: 400;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 640px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+    border-bottom: 1px solid transparent;
+  }
+  .section-header:hover { background: var(--surface2); }
+  .section-header.open { border-bottom-color: var(--line); }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-cozinha { background: var(--blue-bg); }
+  .icon-banheiro { background: var(--purple-bg); }
+  .icon-desejado { background: var(--amber-bg); }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    flex: 1;
+    line-height: 1;
+  }
+  .section-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-count {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .count-cozinha { background: var(--blue-bg); color: var(--blue); }
+  .count-banheiro { background: var(--purple-bg); color: var(--purple); }
+  .count-desejado { background: var(--amber-bg); color: var(--amber); }
+
+  .chevron {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .chevron svg { width: 12px; height: 12px; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* ── ITEMS ── */
+  .items-list {
+    display: none;
+    padding: 8px 0;
+  }
+  .items-list.open { display: block; }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px;
+    transition: background .12s;
+    cursor: pointer;
+  }
+  .item:hover { background: var(--surface2); }
+  .item.checked { opacity: .45; }
+
+  /* REAL CHECKBOX */
+  .cb-wrap {
+    position: relative;
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+  }
+  .cb-wrap input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%; height: 100%;
+    cursor: pointer;
+    z-index: 2;
+    margin: 0;
+  }
+  .cb-box {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    border: 1.5px solid var(--ink3);
+    background: #fff;
+    transition: all .18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .cb-wrap input:checked ~ .cb-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .cb-wrap input:checked ~ .cb-box::after {
+    content: '';
+    width: 5px; height: 8px;
+    border: 1.8px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(44deg) translateY(-1px);
+    display: block;
+  }
+  .cb-wrap:hover .cb-box {
+    border-color: var(--green-mid);
+    background: var(--green-bg);
+  }
+  .cb-wrap input:checked:hover ~ .cb-box {
+    background: var(--green);
+  }
+
+  .item-text {
+    flex: 1;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.4;
+    pointer-events: none;
+  }
+  .item.checked .item-text {
+    text-decoration: line-through;
+    color: var(--ink3);
+  }
+
+  .item-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: .3px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .tag-alta { background: var(--red-bg); color: var(--red); }
+  .tag-media { background: #FEF9EC; color: #7C5C08; }
+  .tag-baixa { background: var(--green-bg); color: var(--green); }
+
+  .item-sep {
+    height: 1px;
+    background: var(--line2);
+    margin: 0 20px;
+  }
+  .item-sep:last-child { display: none; }
+
+  /* ── FOOTER ── */
+  .footer {
+    max-width: 640px;
+    margin: 8px auto 0;
+    padding: 0 24px;
+  }
+  .footer-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+  .footer-info p { font-size: 13px; color: var(--ink2); }
+  .footer-info span { font-size: 11px; color: var(--ink3); display: block; margin-top: 2px; }
+  .reset-btn {
+    font-size: 12px;
+    font-family: var(--sans);
+    font-weight: 500;
+    color: var(--ink3);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* ── JÁ TENHO (collapsed) ── */
+  .already-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  @media (max-width: 480px) {
+    .header { padding: 36px 20px 28px; }
+    .stats-wrap, .progress-wrap, .main, .footer { padding-left: 16px; padding-right: 16px; }
+    .stat-num { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <p class="header-label">Lista de compras</p>
+    <h1>Casa <em>Nova</em></h1>
+    <p class="header-sub">Marque conforme for comprando</p>
+  </div>
+</header>
+
+<div class="stats-wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="s-total">46</div>
+      <div class="stat-label">Total</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num green" id="s-done">0</div>
+      <div class="stat-label">Comprados</div>
+      <div class="stat-sub" id="s-pct">0%</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="s-pending">46</div>
+      <div class="stat-label">Pendentes</div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-track">
+    <div class="progress-fill" id="progress" style="width:0%"></div>
+  </div>
+  <div class="progress-label">
+    <span>Progresso</span>
+    <span id="prog-txt">0 de 46 itens</span>
+  </div>
+</div>
+
+<div class="main" id="app"></div>
+
+<div class="footer" style="margin-top:16px">
+  <div class="footer-card">
+    <div class="footer-info">
+      <p>Progresso salvo no navegador</p>
+      <span>Funciona offline — dados ficam no seu dispositivo</span>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">Limpar tudo</button>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    id: 'cozinha',
+    icon: '🍳',
+    title: 'Cozinha',
+    items: [
+      { id: 'c01', text: 'Colheres de silicone', tag: 'alta' },
+      { id: 'c02', text: 'Porta tempero', tag: 'alta' },
+      { id: 'c03', text: 'Pano de prato', tag: 'alta' },
+      { id: 'c04', text: 'Triturador de alho', tag: 'alta' },
+      { id: 'c05', text: 'Amassador de batata', tag: 'alta' },
+      { id: 'c06', text: 'Peneira', tag: 'alta' },
+      { id: 'c07', text: 'Bacias (alumínio ou plástico)', tag: 'alta' },
+      { id: 'c08', text: 'Garrafa de café', tag: 'alta' },
+      { id: 'c09', text: 'Coador de plástico', tag: 'alta' },
+      { id: 'c10', text: 'Ralador', tag: 'alta' },
+      { id: 'c11', text: 'Talheres', tag: 'alta' },
+      { id: 'c12', text: 'Faca maior', tag: 'alta' },
+      { id: 'c13', text: 'Tábua de corte', tag: 'alta' },
+      { id: 'c14', text: 'Escorredor de pia', tag: 'alta' },
+      { id: 'c15', text: 'Rodo de pia', tag: 'alta' },
+      { id: 'c16', text: 'Porta detergente / esponja', tag: 'alta' },
+      { id: 'c17', text: 'Potes — arroz, feijão, macarrão, café, açúcar', tag: 'alta' },
+      { id: 'c18', text: 'Pratos (kit 6)', tag: 'alta' },
+      { id: 'c19', text: 'Copos (kit 6)', tag: 'alta' },
+      { id: 'c20', text: 'Xícaras', tag: 'alta' },
+      { id: 'c21', text: 'Lixeira pequena', tag: 'alta' },
+      { id: 'c22', text: 'Lixeira maior', tag: 'alta' },
+      { id: 'c23', text: 'Gás — botijão 13kg', tag: 'alta' },
+      { id: 'c24', text: 'Liquidificador', tag: 'alta' },
+      { id: 'c25', text: 'Formas para assar pequenas', tag: 'media' },
+      { id: 'c26', text: 'Tapetes de cozinha', tag: 'media' },
+      { id: 'c27', text: 'Pano de chão', tag: 'alta' },
+      { id: 'c28', text: 'Jarra', tag: 'media' },
+      { id: 'c29', text: 'Vasilhas de plástico', tag: 'media' },
+      { id: 'c30', text: 'Leiteira', tag: 'media' },
+    ]
+  },
+  {
+    id: 'banheiro',
+    icon: '🚿',
+    title: 'Banheiro',
+    items: [
+      { id: 'b01', text: 'Tampa do sanitário', tag: 'alta' },
+      { id: 'b02', text: 'Porta shampoo para box (2 no mínimo)', tag: 'alta' },
+      { id: 'b03', text: 'Prateleira acima da pia', tag: 'alta' },
+      { id: 'b04', text: 'Saboneteira', tag: 'alta' },
+      { id: 'b05', text: 'Lixeira', tag: 'alta' },
+      { id: 'b06', text: 'Tapetes', tag: 'alta' },
+    ]
+  },
+  {
+    id: 'desejado',
+    icon: '✨',
+    title: 'Desejado — sem pressa',
+    items: [
+      { id: 'd01', text: 'Televisão', tag: 'baixa' },
+      { id: 'd02', text: 'Cama de casal', tag: 'baixa' },
+      { id: 'd03', text: 'Guarda-roupas', tag: 'baixa' },
+      { id: 'd04', text: 'Mesa pequena', tag: 'baixa' },
+      { id: 'd05', text: 'Panela de pressão elétrica', tag: 'baixa' },
+      { id: 'd06', text: 'Armário de banheiro', tag: 'baixa' },
+      { id: 'd07', text: 'Plantas', tag: 'baixa' },
+      { id: 'd08', text: 'Prateleiras', tag: 'baixa' },
+      { id: 'd09', text: 'Iluminação amarela / decoração', tag: 'baixa' },
+      { id: 'd10', text: 'Quadros', tag: 'baixa' },
+    ]
+  }
+];
+
+const KEY = 'casa-nova-checklist-v1';
+let state = {};
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) state = JSON.parse(raw);
+  } catch(e) { state = {}; }
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function tagLabel(t) {
+  return t === 'alta' ? 'Prioridade' : t === 'media' ? 'Atenção' : 'Com calma';
+}
+
+function renderSection(s) {
+  const done = s.items.filter(i => state[i.id]).length;
+  const total = s.items.length;
+  const allDone = done === total;
+
+  const items = s.items.map((item, idx) => `
+    <label class="item${state[item.id] ? ' checked' : ''}" id="item-${item.id}">
+      <span class="cb-wrap">
+        <input type="checkbox" ${state[item.id] ? 'checked' : ''} onchange="toggle('${item.id}', this.checked)">
+        <span class="cb-box"></span>
+      </span>
+      <span class="item-text">${item.text}</span>
+      <span class="item-tag tag-${item.tag}">${tagLabel(item.tag)}</span>
+    </label>
+    ${idx < s.items.length - 1 ? '<div class="item-sep"></div>' : ''}
+  `).join('');
+
+  return `
+    <div class="section-card" id="sec-${s.id}">
+      <div class="section-header${allDone ? ' open' : ' open'}" id="hdr-${s.id}" onclick="toggleSection('${s.id}')">
+        <div class="section-icon icon-${s.id}">${s.icon}</div>
+        <div class="section-title">${s.title}</div>
+        <div class="section-meta">
+          <span class="section-count count-${s.id}" id="cnt-${s.id}">${done} / ${total}</span>
+          <div class="chevron open" id="chev-${s.id}">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <polyline points="2,4 6,8 10,4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="items-list open" id="list-${s.id}">
+        ${items}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = SECTIONS.map(renderSection).join('');
+  updateStats();
+}
+
+function toggle(id, checked) {
+  state[id] = checked;
+  save();
+  const label = document.getElementById('item-' + id);
+  if (label) {
+    label.classList.toggle('checked', checked);
+  }
+  const secId = id.charAt(0) === 'c' ? 'cozinha' : id.charAt(0) === 'b' ? 'banheiro' : 'desejado';
+  updateSectionCount(secId);
+  updateStats();
+}
+
+function updateSectionCount(secId) {
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (!sec) return;
+  const done = sec.items.filter(i => state[i.id]).length;
+  const el = document.getElementById('cnt-' + secId);
+  if (el) el.textContent = done + ' / ' + sec.items.length;
+}
+
+function toggleSection(id) {
+  const list = document.getElementById('list-' + id);
+  const chev = document.getElementById('chev-' + id);
+  const hdr = document.getElementById('hdr-' + id);
+  const open = list.classList.toggle('open');
+  chev.classList.toggle('open', open);
+  hdr.classList.toggle('open', open);
+}
+
+function countAll() {
+  let total = 0, done = 0;
+  SECTIONS.forEach(s => s.items.forEach(i => { total++; if (state[i.id]) done++; }));
+  return { total, done };
+}
+
+function updateStats() {
+  const { total, done } = countAll();
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('s-total').textContent = total;
+  document.getElementById('s-done').textContent = done;
+  document.getElementById('s-pending').textContent = total - done;
+  document.getElementById('s-pct').textContent = pct + '%';
+  document.getElementById('progress').style.width = pct + '%';
+  document.getElementById('prog-txt').textContent = done + ' de ' + total + ' itens';
+}
+
+function resetAll() {
+  if (!confirm('Limpar todos os itens marcados?')) return;
+  state = {};
+  save();
+  render();
+}
+
+load();
+render();
+</script>
+</body>
+</html>
