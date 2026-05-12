@@ -312,8 +312,8 @@ body{font-family:var(--sans);background:var(--cream);color:var(--ink);min-height
 
   <div class="footer-card">
     <div class="footer-txt">
-      <p>Dados salvos automaticamente no navegador</p>
-      <span>Preços, observações e marcações são preservados entre visitas</span>
+      <p>Sincronizado na nuvem — funciona em qualquer dispositivo</p>
+      <span id="sync-status">Carregando...</span>
     </div>
     <button class="btn-reset" onclick="resetAll()">Restaurar</button>
   </div>
@@ -411,17 +411,70 @@ const DEFAULT = [
 const JA_TENHO = ['Geladeira','Fogão','Airfryer','Micro-ondas','Forno elétrico','Filtro de água','Panelas','Armário de cozinha','Cama de solteiro','2 Cadeiras','Arara de roupas','Mesa / Penteadeira','Cadeira da penteadeira','Espelho','Sofá','Ventilador','Armário multiuso','Máquina de lavar','Roupas de cama'];
 
 const KEY = 'casa-nova-v5';
-let sections = [], ist = {};
+const API_KEY = '$2a$10$rUjJEGhUD3PuJjfDbiHHP.EEPS7Cgad1ICOEvZDoI5AzmI3tdOLlS';
+const BIN_KEY = 'casa-nova-bin-id';
+let sections = [], ist = {}, binId = localStorage.getItem(BIN_KEY), saveTimer = null;
 
-function load() {
-  try {
-    const r = localStorage.getItem(KEY);
-    if (r) { const d = JSON.parse(r); sections = d.sections; ist = d.ist || {}; }
-    else { sections = JSON.parse(JSON.stringify(DEFAULT)); ist = {}; }
-  } catch(e) { sections = JSON.parse(JSON.stringify(DEFAULT)); ist = {}; }
+function setStatus(msg, color) {
+  const el = document.getElementById('sync-status');
+  if (el) { el.textContent = msg; el.style.color = color || 'var(--ink4)'; }
 }
+
+async function load() {
+  setStatus('Carregando...', 'var(--ink4)');
+  try {
+    if (!binId) {
+      // criar bin novo
+      const res = await fetch('https://api.jsonbin.io/v3/b', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY, 'X-Bin-Name': 'casa-nova' },
+        body: JSON.stringify({ sections: JSON.parse(JSON.stringify(DEFAULT)), ist: {} })
+      });
+      const data = await res.json();
+      binId = data.metadata.id;
+      localStorage.setItem(BIN_KEY, binId);
+      sections = JSON.parse(JSON.stringify(DEFAULT));
+      ist = {};
+      setStatus('Sincronizado', 'var(--green-mid)');
+    } else {
+      const res = await fetch('https://api.jsonbin.io/v3/b/' + binId + '/latest', {
+        headers: { 'X-Master-Key': API_KEY }
+      });
+      const data = await res.json();
+      sections = data.record.sections || JSON.parse(JSON.stringify(DEFAULT));
+      ist = data.record.ist || {};
+      setStatus('Sincronizado', 'var(--green-mid)');
+    }
+  } catch(e) {
+    // fallback para localStorage
+    try {
+      const r = localStorage.getItem(KEY);
+      if (r) { const d = JSON.parse(r); sections = d.sections; ist = d.ist || {}; }
+      else { sections = JSON.parse(JSON.stringify(DEFAULT)); ist = {}; }
+    } catch(e2) { sections = JSON.parse(JSON.stringify(DEFAULT)); ist = {}; }
+    setStatus('Offline — salvo localmente', 'var(--gold)');
+  }
+}
+
 function persist() {
+  // salva local imediatamente
   try { localStorage.setItem(KEY, JSON.stringify({ sections, ist })); } catch(e) {}
+  // salva na nuvem com debounce de 1.2s
+  setStatus('Salvando...', 'var(--ink4)');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async function() {
+    try {
+      await fetch('https://api.jsonbin.io/v3/b/' + binId, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
+        body: JSON.stringify({ sections, ist })
+      });
+      setStatus('Salvo na nuvem', 'var(--green-mid)');
+      setTimeout(function(){ setStatus('Sincronizado', 'var(--ink4)'); }, 2000);
+    } catch(e) {
+      setStatus('Falha ao salvar na nuvem', 'var(--gold)');
+    }
+  }, 1200);
 }
 function gs(id) { return ist[id] || { checked:false, price:'', obs:'', open:false }; }
 function ep(item) { const s = gs(item.id), p = parseFloat(s.price); return (!isNaN(p) && s.price !== '') ? p : (item.est || 0); }
@@ -678,7 +731,7 @@ function resetAll() {
   persist(); render();
 }
 
-load(); render();
+load().then(function(){ render(); });
 </script>
 </body>
 </html>
